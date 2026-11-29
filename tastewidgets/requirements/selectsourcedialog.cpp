@@ -30,6 +30,7 @@ SelectSourceDialog::SelectSourceDialog(QString title, QString label, QString url
     , m_wait(false)
     , m_url(url)
     , m_token(token)
+    , m_tokenUrl(url)
     , m_type(type)
 {
     ui->setupUi(this);
@@ -100,12 +101,13 @@ void SelectSourceDialog::onChangeOfCredentials()
     qDebug() << "SelectSourceDialog::onChangeOfCredentials - URL:" << url.toString();
     qDebug() << "SelectSourceDialog::onChangeOfCredentials - Current Manager Project ID:" << m_manager->projectID();
 
-    if (url.toString().compare(m_manager->projectUrl()) != 0) {
-        const QUrl managerUrl(m_manager->projectUrl());
-        if ((url.host().compare(managerUrl.host(), Qt::CaseInsensitive) != 0) || (url.port() != managerUrl.port())) {
+    if (url != m_tokenUrl) {
+        if (!m_tokenUrl.host().isEmpty()
+                && ((url.host().compare(m_tokenUrl.host(), Qt::CaseInsensitive) != 0) || (url.port() != m_tokenUrl.port()))) {
             // A token is sent only to the host it was entered for; the parent may set the new host's token
             ui->credentialWidget->setToken(QString());
         }
+        m_tokenUrl = url;
         Q_EMIT requirementsUrlChanged(url);
     }
 
