@@ -629,7 +629,7 @@ void RequirementsWidget::showExportRequirementsDialog()
         switch(dialog->result()) {
         case SelectSourceDialog::GitLabSelected:
 
-            qDebug() << "GitLab Export " << dialog->getToken() << dialog->getUrl();
+            qDebug() << "GitLab Export" << dialog->getUrl();
             ui->textEdit->clear();
             ui->textEdit->show();
             ui->allRequirements->hide();
