@@ -30,6 +30,7 @@ SelectSourceDialog::SelectSourceDialog(QString title, QString label, QString url
     , m_wait(false)
     , m_url(url)
     , m_token(token)
+    , m_tokenUrl(url)
     , m_type(type)
 {
     ui->setupUi(this);
@@ -96,18 +97,27 @@ void SelectSourceDialog::onRadioButtonChanged()
 void SelectSourceDialog::onChangeOfCredentials()
 {
     const QUrl url(ui->credentialWidget->url());
-    QString token(ui->credentialWidget->token());
 
-    qDebug() << "SelectSourceDialog::onChangeOfCredentials - URL:" << url.toString() << "Token length:" << token.length();
+    qDebug() << "SelectSourceDialog::onChangeOfCredentials - URL:" << url.toString();
     qDebug() << "SelectSourceDialog::onChangeOfCredentials - Current Manager Project ID:" << m_manager->projectID();
 
+    if (url != m_tokenUrl) {
+        if (!m_tokenUrl.host().isEmpty()
+                && ((url.host().compare(m_tokenUrl.host(), Qt::CaseInsensitive) != 0) || (url.port() != m_tokenUrl.port()))) {
+            // A token is sent only to the host it was entered for; the parent may set the new host's token
+            ui->credentialWidget->setToken(QString());
+        }
+        m_tokenUrl = url;
+        Q_EMIT requirementsUrlChanged(url);
+    }
+
+    const QString token(ui->credentialWidget->token());
     if ((url.toString().compare(m_manager->projectUrl()) != 0)
     || (token.compare(m_manager->token()) != 0))
     {
-        qDebug() << "SelectSourceDialog::onChangeOfCredentials - Credentials changed, updating manager and notifying parent";
+        qDebug() << "SelectSourceDialog::onChangeOfCredentials - Credentials changed, updating manager";
         m_wait = true;
         m_manager->setRequirementsCredentials(url.toString(), token);
-        Q_EMIT requirementsUrlChanged(url);
     } else {
         qDebug() << "SelectSourceDialog::onChangeOfCredentials - Credentials unchanged";
     }

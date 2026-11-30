@@ -78,6 +78,7 @@ private:
     volatile bool m_wait;
     QString m_url;
     QString m_token;
+    QUrl m_tokenUrl;
     enum RequirementsModelBase::modelType m_type;
     void onRadioButtonChanged();
     void onChangeOfCredentials();
