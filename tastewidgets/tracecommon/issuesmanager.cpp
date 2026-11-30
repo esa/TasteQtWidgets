@@ -84,8 +84,8 @@ bool IssuesManager::setCredentials(const QString &url, const QString &token)
     switch (m_d->repoType) {
 
     case (REPO_TYPE::GITLAB):
-        qDebug() << "IssuesManager::setCredentials - Setting GitLab client credentials for:" << apiUrl.scheme() + "://" + apiUrl.host();
-        m_d->gitlabClient->setCredentials(apiUrl.scheme() + "://" + apiUrl.host(), token);
+        qDebug() << "IssuesManager::setCredentials - Setting GitLab client credentials for:" << apiUrl.toString();
+        m_d->gitlabClient->setCredentials(apiUrl.toString(), token);
     }
     return requestProjectID(m_projectUrl);
 }
