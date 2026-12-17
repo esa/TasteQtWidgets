@@ -20,6 +20,7 @@
 #include <functional>
 #include <regex>
 #include <set>
+#include <sstream>
 
 namespace tqtw_mermaid2svg {
 
